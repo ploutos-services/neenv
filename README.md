@@ -134,6 +134,10 @@ How one layer is built well, with drills you can run yourself:
 - [Moving a store of record](patterns/moving-a-store/README.md). An application's books moved to another engine
   with no replica: one recorded state, writes closed at the one connection point, every row compared, a boot guard
   in every service, and the cheap way back closed at the first write.
+- [A machine rebuilt, a service moved, by one command](patterns/moving-a-service/README.md). A server reinstalled
+  from bare Debian in six minutes and provisioned in thirty-six, and services moved between machines as numbered
+  acts that stop whole, resume from a journal and touch the old copy only after the consumer's check; four real
+  runs, two of them untouched by anyone, read by the drill.
 - [Watching and logs](patterns/watching-and-logs/README.md). Every check in one shape and judged stale when it
   stops, every alert with an owner and a first step, a dead-man alert, silences with reasons, and an audit of who
   reached the secrets.

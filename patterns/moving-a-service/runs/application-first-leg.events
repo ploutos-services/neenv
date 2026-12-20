@@ -1,0 +1,59 @@
+# An application's staging copy, first leg, 2026-12-20: twenty-four acts, stopped at the ninth, carried on by the
+# same command after the cause was corrected and committed.
+# Acts 1-8 place, 9 state, 10-11 door, 12 deploy, 13 door (rendered again after the deploy), 14-16 check,
+# 17 stop-old, 18-24 tidy.
+act 1 place
+ok 1
+act 2 place
+ok 2
+act 3 place
+ok 3
+act 4 place
+ok 4
+act 5 place
+ok 5
+act 6 place
+ok 6
+act 7 place
+ok 7
+act 8 place
+ok 8
+act 9 state
+fail 9
+# the restore ended by asking the service's name for health, before act 10 had given that name a certificate
+hand the failed restore was run once more from a shell, to read its error
+resume 9 state-again
+act 9 state
+ok 9
+act 10 door
+ok 10
+act 11 door
+ok 11
+act 12 deploy
+ok 12
+act 13 door
+ok 13
+act 14 check
+ok 14
+act 15 check
+ok 15
+act 16 check
+ok 16
+act 17 stop-old
+oldunit present silent
+ok 17
+act 18 tidy
+ok 18
+act 19 tidy
+ok 19
+act 20 tidy
+ok 20
+act 21 tidy
+ok 21
+act 22 tidy
+ok 22
+act 23 tidy
+ok 23
+act 24 tidy
+ok 24
+moved
