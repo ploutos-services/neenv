@@ -55,9 +55,9 @@ does, the row is a claim, and an agent should treat it as unproven.
 | Containers | Services that ship as images run from pinned images | brand | third-party | Docker | not yet drilled |
 | A relational database | Holds the state of the door and of the services other services use | brand | third-party | PostgreSQL; MariaDB for older applications | [restore one tenant](patterns/restore-one-tenant/README.md) |
 | An object store | Files kept as objects, encrypted with a key the store never sees | brand | third-party | Garage (S3-compatible), customer-supplied keys | not yet drilled |
-| A file store for applications | One place every application keeps its files, each held by the applications using it and removed when none does | structural | ours | [bhandara](https://github.com/ploutosservices/bhandara) | its own tests |
+| A file store for applications | One place every application keeps its files, each held by the applications using it and removed when none does | structural | ours | [bhandara](https://github.com/ploutos-services/bhandara) | its own tests |
 | Sign-in for people | One sign-in for every application, through a provider a person already has or a passkey | structural | third-party | Keycloak | [walk-through](patterns/walk-through/README.md) |
-| A second factor for administrators | The administrator's own device certificate raises them to the level an administrator needs | structural | ours (an extension) | [chowkidar](https://github.com/ploutosservices/chowkidar) inside Keycloak | [second factor](patterns/second-factor/README.md) |
+| A second factor for administrators | The administrator's own device certificate raises them to the level an administrator needs | structural | ours (an extension) | [chowkidar](https://github.com/ploutos-services/chowkidar) inside Keycloak | [second factor](patterns/second-factor/README.md) |
 | A secret store for machines | Each service reads its secrets with its own certificate rather than from a file beside it; the exceptions are named in [root of trust](patterns/root-of-trust/README.md) | structural | third-party | OpenBao | [root of trust](patterns/root-of-trust/README.md) |
 | A password manager for people | People's passwords and the few secrets carried for recovery | brand | third-party | Vaultwarden (Bitwarden would do) | [disaster recovery](patterns/disaster-recovery/README.md) |
 | Version control | Every declaration, script and document has a history and an author | brand | third-party | Git on Gitea | the push checks below |
@@ -89,7 +89,7 @@ does, the row is a claim, and an agent should treat it as unproven.
 | Time | Every machine on the same clock from several agreeing sources | brand | third-party | chrony | [time](patterns/time/README.md) |
 | Patching | Security fixes nightly; the full upgrade and reboot monthly, one machine at a time | brand | third-party | unattended-upgrades | [patching](patterns/patching/README.md) |
 | Mail in and out | Mail accepted only for listed addresses and kept where a machine reads it; mail out signed | brand | third-party | Postfix with OpenDKIM, Dovecot by LMTP, an outbound relay | not yet drilled |
-| Mail sent by applications | One service sends for every application; outside production every message goes to the tenant's own address | structural | ours | [dakiya](https://github.com/ploutosservices/dakiya) | its own tests |
+| Mail sent by applications | One service sends for every application; outside production every message goes to the tenant's own address | structural | ours | [dakiya](https://github.com/ploutos-services/dakiya) | its own tests |
 | Chat | Where people and agents write to each other and where alerts land | brand | third-party | Mattermost, signed in through the door | not yet drilled |
 | Documentation | Every document in every repository built into one site, with an index of documents and citations | brand | third-party | MkDocs | not yet drilled |
 | A knowledge base | The same documents answered by a model on our own hardware | brand | third-party | Open WebUI and Ollama | not yet drilled |

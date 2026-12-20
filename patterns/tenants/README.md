@@ -261,7 +261,7 @@ non-production environment.
 - **Most databases rely on the application.** In a pooled database every query must filter by tenant. One store
   guards its rows in the database itself, with PostgreSQL row-level security on every table; it costs query plans (a
   reader that must scan everything is given its own role that bypasses the policy, read-only). That store's guard is
-  published as one library, [ghera](https://github.com/ploutosservices/ghera), with its own compose drill; it is
+  published as one library, [ghera](https://github.com/ploutos-services/ghera), with its own compose drill; it is
   the how for any pooled PostgreSQL store. Its cost, measured on one application's development copy: a wide report
   query took 36 s under the policy and 87 ms through the bypassing reader, and a sweep of 307 pages took 108.5 s
   against 8.5 s until it read through that reader. The policy defeats the query planner on wide joins, so a trusted
